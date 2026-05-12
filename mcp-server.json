@@ -1,0 +1,85 @@
+{
+  "name": "freedm-bill-payment",
+  "version": "1.0.0",
+  "description": "Pay any Indian utility bill directly inside Claude — electricity, gas, FASTag, insurance, and more via UPI or card.",
+  "server": {
+    "name": "Freedm Bill Payment",
+    "url": "https://api.freedm.ai/mcp/claude",
+    "transport": "streamable-http",
+    "protocol_version": "2025-03-26"
+  },
+  "auth": {
+    "type": "none",
+    "note": "User authentication handled via in-conversation OTP (mobile number + 6-digit OTP)"
+  },
+  "tools": [
+    {
+      "name": "send_otp",
+      "title": "Send Login OTP",
+      "description": "Sends a 6-digit OTP to user's mobile number to begin authentication.",
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "openWorldHint": true }
+    },
+    {
+      "name": "verify_otp",
+      "title": "Verify OTP & Login",
+      "description": "Verifies OTP and returns access_token + user_id for all subsequent calls.",
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "openWorldHint": true }
+    },
+    {
+      "name": "get_biller_categories",
+      "title": "Get Bill Categories",
+      "description": "Returns all supported BBPS bill categories.",
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "get_billers",
+      "title": "Get Billers for Category",
+      "description": "Lists available billers/providers for a selected category.",
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "get_biller_info",
+      "title": "Get Biller Input Fields",
+      "description": "Returns required input fields for a specific biller.",
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "get_category_saved_bills",
+      "title": "Get Saved Bills",
+      "description": "Retrieves user's previously paid bills for quick repayment.",
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "fetch_bill",
+      "title": "Fetch Outstanding Bill",
+      "description": "Fetches current outstanding bill amount and due date from the biller.",
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "initiate_payment",
+      "title": "Initiate Bill Payment",
+      "description": "Creates a payment session and generates UPI payment links.",
+      "annotations": { "readOnlyHint": false, "destructiveHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "payment_status",
+      "title": "Check Payment Status",
+      "description": "Checks if payment was successful, failed, or pending.",
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    },
+    {
+      "name": "get_invoice",
+      "title": "Download Invoice",
+      "description": "Downloads BBPS payment receipt/invoice after successful payment.",
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "openWorldHint": false }
+    }
+  ],
+  "categories": ["Finance & Payments"],
+  "market": "India",
+  "support": {
+    "email": "support@freedm.ai",
+    "documentation": "https://api.freedm.ai/mcp/claude/docs",
+    "privacy_policy": "https://freedm.ai/privacy-policy",
+    "terms_of_service": "https://freedm.ai/terms-of-use"
+  }
+}
